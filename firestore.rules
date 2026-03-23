@@ -1,0 +1,128 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: portfolio
+    // Document ID: auto-generated
+    // Fields:
+    //   - title: string (required, max 100 chars)
+    //   - category: string (required, max 50 chars)
+    //   - categoryColor: string (required, max 50 chars)
+    //   - images: list of strings (required, max 10 items, valid URLs)
+    //   - className: string (optional, max 50 chars)
+    //   - createdAt: timestamp (required)
+    //
+    // Collection: users
+    // Document ID: user UID
+    // Fields:
+    //   - role: string (required, 'admin' or 'user')
+    //   - email: string (required, valid email)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (
+          (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+           get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin') 
+          ||
+          (request.auth.token.email == "assuddy005@gmail.com" && request.auth.token.email_verified == true)
+        );
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function isValidString(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+        request.resource.data[field].size() >= minLen &&
+        request.resource.data[field].size() <= maxLen;
+    }
+
+    function isValidOptionalString(field, minLen, maxLen) {
+      return !('field' in request.resource.data) ||
+             (request.resource.data[field] is string &&
+              request.resource.data[field].size() >= minLen &&
+              request.resource.data[field].size() <= maxLen);
+    }
+
+    function isValidUrl(url) {
+      return url is string &&
+        (url.matches("^https://.*") || url.matches("^http://.*")) &&
+        url.size() < 1000;
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$") &&
+        email.size() < 100;
+    }
+
+    function isValidImageList() {
+      let images = request.resource.data.images;
+      return images is list && images.size() > 0 && images.size() <= 10;
+    }
+
+    // Domain Validators
+    function isValidPortfolioItem() {
+      return hasRequiredFields(['title', 'category', 'categoryColor', 'images', 'createdAt']) &&
+             hasOnlyAllowedFields(['title', 'category', 'categoryColor', 'images', 'className', 'createdAt']) &&
+             isValidString('title', 1, 100) &&
+             isValidString('category', 1, 50) &&
+             isValidString('categoryColor', 1, 50) &&
+             (!('className' in request.resource.data) || isValidString('className', 0, 50)) &&
+             isValidImageList() &&
+             request.resource.data.createdAt is timestamp;
+    }
+
+    function isValidUser() {
+      return hasRequiredFields(['role', 'email']) &&
+             hasOnlyAllowedFields(['role', 'email']) &&
+             request.resource.data.role in ['admin', 'user'] &&
+             isValidEmail(request.resource.data.email);
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    match /portfolio/{itemId} {
+      // Anyone can read the portfolio
+      allow read: if true;
+      
+      // Only admins can create, update, delete
+      allow create: if isAdmin() && isValidPortfolioItem();
+      allow update: if isAdmin() && isValidPortfolioItem() && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAdmin();
+    }
+
+    match /users/{userId} {
+      // Users can read their own profile, admins can read all
+      allow read: if isOwner(userId) || isAdmin();
+      
+      // Only admins can create/update roles
+      allow create: if isAdmin() && isValidUser();
+      allow update: if isAdmin() && isValidUser();
+      allow delete: if isAdmin();
+    }
+  }
+}

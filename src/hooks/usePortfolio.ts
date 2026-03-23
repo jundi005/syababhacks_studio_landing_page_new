@@ -1,0 +1,151 @@
+import { useState, useEffect } from 'react';
+import { db } from '../firebase';
+import { collection, onSnapshot, doc, addDoc, updateDoc, deleteDoc, serverTimestamp, query, orderBy } from 'firebase/firestore';
+
+export interface PortfolioItem {
+  id: string;
+  title: string;
+  category: string;
+  categoryColor: string;
+  images: string[];
+  className: string;
+  createdAt?: any;
+}
+
+export function usePortfolio() {
+  const [items, setItems] = useState<PortfolioItem[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const q = query(collection(db, 'portfolio'), orderBy('createdAt', 'asc'));
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      const fetchedItems = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      })) as PortfolioItem[];
+      setItems(fetchedItems);
+      setLoading(false);
+    }, (err) => {
+      console.error("Firestore error:", err);
+      setLoading(false);
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  const addItem = async (item: Omit<PortfolioItem, 'id' | 'createdAt'>) => {
+    try {
+      await addDoc(collection(db, 'portfolio'), {
+        ...item,
+        createdAt: serverTimestamp()
+      });
+    } catch (err) {
+      console.error("Error adding item:", err);
+      throw err;
+    }
+  };
+
+  const updateItem = async (id: string, updatedItem: Omit<PortfolioItem, 'id' | 'createdAt'>) => {
+    try {
+      const itemRef = doc(db, 'portfolio', id);
+      await updateDoc(itemRef, updatedItem);
+    } catch (err) {
+      console.error("Error updating item:", err);
+      throw err;
+    }
+  };
+
+  const deleteItem = async (id: string) => {
+    try {
+      await deleteDoc(doc(db, 'portfolio', id));
+    } catch (err) {
+      console.error("Error deleting item:", err);
+      throw err;
+    }
+  };
+
+  const resetToDefault = async () => {
+    if (items.length > 0) {
+      console.log("Database not empty, skipping seed.");
+      return;
+    }
+    
+    const DEFAULT_PORTFOLIO_ITEMS = [
+      {
+        title: "E-Commerce Dashboard",
+        category: "Business & Professional",
+        categoryColor: "text-cyan-400",
+        images: [
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2370&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1558769132-cb1fac084092?q=80&w=2400&auto=format&fit=crop"
+        ],
+        className: "md:col-span-2 md:row-span-2"
+      },
+      {
+        title: "Elegant Theme",
+        category: "Personal & Wedding",
+        categoryColor: "text-pink-400",
+        images: [
+          "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2370&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2369&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=2400&auto=format&fit=crop"
+        ],
+        className: ""
+      },
+      {
+        title: "Company Profile",
+        category: "Business & Professional",
+        categoryColor: "text-cyan-400",
+        images: [
+          "https://images.unsplash.com/photo-1555421689-491a97ff2040?q=80&w=2370&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2400&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2400&auto=format&fit=crop"
+        ],
+        className: ""
+      },
+      {
+        title: "Custom Web App",
+        category: "Business & Professional",
+        categoryColor: "text-emerald-400",
+        images: [
+          "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?q=80&w=2370&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2372&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=2376&auto=format&fit=crop"
+        ],
+        className: "md:col-span-2"
+      },
+      {
+        title: "Rustic Theme",
+        category: "Personal & Wedding",
+        categoryColor: "text-pink-400",
+        images: [
+          "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=2370&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2370&auto=format&fit=crop",
+          "https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=2370&auto=format&fit=crop"
+        ],
+        className: ""
+      }
+    ];
+
+    try {
+      for (const item of DEFAULT_PORTFOLIO_ITEMS) {
+        await addDoc(collection(db, 'portfolio'), {
+          ...item,
+          createdAt: serverTimestamp()
+        });
+      }
+    } catch (err) {
+      console.error("Error seeding default items:", err);
+    }
+  };
+
+  return {
+    items,
+    loading,
+    addItem,
+    updateItem,
+    deleteItem,
+    resetToDefault
+  };
+}

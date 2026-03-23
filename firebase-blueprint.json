@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "PortfolioItem": {
+      "title": "Portfolio Item",
+      "description": "A project displayed in the portfolio gallery.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the project" },
+        "category": { "type": "string", "description": "Category of the project" },
+        "categoryColor": { "type": "string", "description": "Tailwind class for category color" },
+        "images": { 
+          "type": "array", 
+          "items": { "type": "string" },
+          "description": "Array of image URLs"
+        },
+        "className": { "type": "string", "description": "Optional grid class" },
+        "createdAt": { "type": "timestamp", "description": "Creation time" }
+      },
+      "required": ["title", "category", "categoryColor", "images", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A user of the application.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["admin", "user"], "description": "User role" },
+        "email": { "type": "string", "description": "User email" }
+      },
+      "required": ["role", "email"]
+    }
+  },
+  "firestore": {
+    "/portfolio/{itemId}": {
+      "schema": { "$ref": "#/entities/PortfolioItem" },
+      "description": "Stores portfolio projects."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Stores user profiles and roles."
+    }
+  }
+}
