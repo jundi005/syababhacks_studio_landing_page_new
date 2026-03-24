@@ -101,9 +101,35 @@ service cloud.firestore {
              isValidEmail(request.resource.data.email);
     }
 
+    function isValidServiceFeaturesList() {
+      let features = request.resource.data.features;
+      return features is list && features.size() <= 20;
+    }
+
+    function isValidServiceItem() {
+      return hasRequiredFields(['title', 'description', 'image', 'themeColor', 'features', 'createdAt']) &&
+             hasOnlyAllowedFields(['title', 'description', 'image', 'themeColor', 'features', 'createdAt']) &&
+             isValidString('title', 1, 100) &&
+             isValidString('description', 1, 1000) &&
+             isValidUrl(request.resource.data.image) &&
+             isValidString('themeColor', 1, 50) &&
+             isValidServiceFeaturesList() &&
+             request.resource.data.createdAt is timestamp;
+    }
+
     // ===============================================================
     // Rules
     // ===============================================================
+
+    match /services/{serviceId} {
+      // Anyone can read the services
+      allow read: if true;
+      
+      // Only admins can create, update, delete
+      allow create: if isAdmin() && isValidServiceItem();
+      allow update: if isAdmin() && isValidServiceItem() && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAdmin();
+    }
 
     match /portfolio/{itemId} {
       // Anyone can read the portfolio

@@ -8,6 +8,8 @@ import {
   Settings, 
   Infinity as InfinityIcon, 
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Menu,
   X,
   CheckCircle2,
@@ -23,10 +25,31 @@ import {
   MapPin
 } from 'lucide-react';
 import { usePortfolio } from '../hooks/usePortfolio';
+import { useServices } from '../hooks/useServices';
 
 const WHATSAPP_NUMBER = "6281234567890"; // Replace with actual number
 const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=Halo%20Syababhacks%20Studio,%20saya%20ingin%20konsultasi%20pembuatan%20website.`;
-const LOGO_URL = "https://i.ibb.co.com/hRXYmjhs/syababhacks-logo.png";
+const LOGO_URL = "https://i.ibb.co.com/DfzG89Kc/syababhacks-transparent-logo-3.png";
+
+const renderIcon = (name: string, className: string) => {
+  const icons: Record<string, any> = {
+    LayoutDashboard, Settings, Smartphone, Globe, Users, CheckCircle2, Video, ImageIcon, Briefcase, Heart, Zap, InfinityIcon, HeartHandshake
+  };
+  const IconComponent = icons[name] || Settings;
+  return <IconComponent className={className} />;
+};
+
+const getThemeClasses = (color: string) => {
+  const themes: Record<string, { icon: string, button: string, shadow: string, text: string }> = {
+    cyan: { icon: 'text-cyan-400', button: 'bg-cyan-500/75 hover:bg-cyan-400/75', shadow: 'shadow-[0_0_30px_-5px_rgba(6,182,212,0.4)]', text: 'text-cyan-400' },
+    pink: { icon: 'text-pink-400', button: 'bg-pink-500/75 hover:bg-pink-400/75', shadow: 'shadow-[0_0_30px_-5px_rgba(236,72,153,0.4)]', text: 'text-pink-400' },
+    emerald: { icon: 'text-emerald-400', button: 'bg-emerald-500/75 hover:bg-emerald-400/75', shadow: 'shadow-[0_0_30px_-5px_rgba(16,185,129,0.4)]', text: 'text-emerald-400' },
+    amber: { icon: 'text-amber-400', button: 'bg-amber-500/75 hover:bg-amber-400/75', shadow: 'shadow-[0_0_30px_-5px_rgba(245,158,11,0.4)]', text: 'text-amber-400' },
+    blue: { icon: 'text-blue-400', button: 'bg-blue-500/75 hover:bg-blue-400/75', shadow: 'shadow-[0_0_30px_-5px_rgba(59,130,246,0.4)]', text: 'text-blue-400' },
+    purple: { icon: 'text-purple-400', button: 'bg-purple-500/75 hover:bg-purple-400/75', shadow: 'shadow-[0_0_30px_-5px_rgba(168,85,247,0.4)]', text: 'text-purple-400' },
+  };
+  return themes[color] || themes.cyan;
+};
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -39,7 +62,9 @@ function WhatsAppIcon({ className }: { className?: string }) {
 export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [lightboxData, setLightboxData] = useState<{ item: any, initialIndex: number } | null>(null);
   const { items: portfolioItems, loading: portfolioLoading } = usePortfolio();
+  const { items: servicesItems, loading: servicesLoading } = useServices();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -175,103 +200,69 @@ export default function Home() {
             <p className="text-slate-400 max-w-2xl mx-auto text-base md:text-lg font-light">Solusi digital yang dirancang khusus untuk memenuhi kebutuhan profesional dan personal Anda dengan standar kualitas tinggi.</p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Business Service */}
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              className="relative rounded-[2.5rem] overflow-hidden border border-white/10 group bg-slate-900/40 backdrop-blur-sm flex flex-col"
-            >
-              <img 
-                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop" 
-                alt="Business Dashboard" 
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-60"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/90 to-transparent"></div>
-              
-              <div className="relative z-10 p-8 md:p-10 lg:p-12 flex flex-col h-full justify-end">
-                <h3 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-white">Business & Professional</h3>
-                <p className="text-slate-300 mb-8 text-base font-light leading-relaxed">Bangun kredibilitas bisnis Anda dengan website yang profesional, fungsional, dan mudah dikelola.</p>
-                
-                <ul className="grid sm:grid-cols-1 gap-5 mb-10 flex-grow">
-                  {[
-                    { icon: <LayoutDashboard className="w-5 h-5 text-cyan-400" />, title: "Smart Catalog", desc: "Katalog produk yang rapi dengan tampilan modern." },
-                    { icon: <Settings className="w-5 h-5 text-cyan-400" />, title: "Admin Panel (Full Access)", desc: "Tambah, ubah, atau hapus produk Anda sendiri kapan saja." },
-                    { icon: <Smartphone className="w-5 h-5 text-cyan-400" />, title: "Social Integration", desc: "Sinkronisasi langsung ke WhatsApp & Instagram." },
-                    { icon: <Globe className="w-5 h-5 text-cyan-400" />, title: "Full Service", desc: "Gratis Domain & Hosting dengan garansi 1 bulan." }
-                  ].map((feature, i) => (
-                    <li key={i} className="flex gap-4">
-                      <div className="mt-1 p-2.5 rounded-xl bg-white/10 border border-white/10 h-fit backdrop-blur-md">{feature.icon}</div>
-                      <div>
-                        <h4 className="font-semibold text-slate-100 text-base">{feature.title}</h4>
-                        <p className="text-slate-400 text-sm mt-1 leading-relaxed">{feature.desc}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
+          {servicesLoading ? (
+            <div className="text-center py-12 text-slate-500">
+              <div className="w-8 h-8 rounded-full border-2 border-emerald-500 border-t-transparent animate-spin mx-auto mb-4"></div>
+              <p>Memuat layanan...</p>
+            </div>
+          ) : servicesItems.length === 0 ? (
+            <div className="text-center py-12 text-slate-500">
+              <p>Belum ada layanan yang ditambahkan.</p>
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {servicesItems.map((service, idx) => {
+                const theme = getThemeClasses(service.themeColor);
+                return (
+                  <motion.div 
+                    key={service.id}
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-100px" }}
+                    transition={{ delay: idx * 0.1 }}
+                    className="relative rounded-[2.5rem] overflow-hidden border border-white/10 group bg-slate-900/40 backdrop-blur-sm flex flex-col"
+                  >
+                    <img 
+                      src={service.image} 
+                      alt={service.title} 
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-60"
+                      referrerPolicy="no-referrer"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/90 to-transparent"></div>
+                    
+                    <div className="relative z-10 p-8 md:p-10 lg:p-12 flex flex-col h-full justify-end">
+                      <h3 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-white">{service.title}</h3>
+                      <p className="text-slate-300 mb-8 text-base font-light leading-relaxed">{service.description}</p>
+                      
+                      <ul className="grid sm:grid-cols-1 gap-5 mb-10 flex-grow">
+                        {service.features.map((feature: any, i: number) => (
+                          <li key={i} className="flex gap-4">
+                            <div className="mt-1 p-2.5 rounded-xl bg-white/10 border border-white/10 h-fit backdrop-blur-md">
+                              {renderIcon(feature.iconName, `w-5 h-5 ${theme.icon}`)}
+                            </div>
+                            <div>
+                              <h4 className="font-semibold text-slate-100 text-base">{feature.title}</h4>
+                              <p className="text-slate-400 text-sm mt-1 leading-relaxed">{feature.desc}</p>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
 
-                <a 
-                  href={WHATSAPP_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex px-8 py-4 rounded-full bg-cyan-500/75 hover:bg-cyan-400/75 text-white font-bold items-center justify-center gap-2 transition-all hover:scale-105 shadow-[0_0_30px_-5px_rgba(6,182,212,0.4)] backdrop-blur-sm w-fit"
-                >
-                  Tertarik
-                  <ArrowRight className="w-5 h-5" />
-                </a>
-              </div>
-            </motion.div>
-
-            {/* Wedding Service */}
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              className="relative rounded-[2.5rem] overflow-hidden border border-white/10 group bg-slate-900/40 backdrop-blur-sm flex flex-col"
-            >
-              <img 
-                src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2369&auto=format&fit=crop" 
-                alt="Wedding Invitation" 
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 opacity-60"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/90 to-transparent"></div>
-              
-              <div className="relative z-10 p-8 md:p-10 lg:p-12 flex flex-col h-full justify-end">
-                <h3 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight text-white">Personal & Wedding</h3>
-                <p className="text-slate-300 mb-8 text-base font-light leading-relaxed">Bagikan kebahagiaan Anda dengan sentuhan teknologi yang personal, elegan, dan mewah.</p>
-                
-                <ul className="grid sm:grid-cols-1 gap-5 mb-10 flex-grow">
-                  {[
-                    { icon: <Users className="w-5 h-5 text-pink-400" />, title: "Guest Name Automation", desc: "Nama tamu otomatis muncul di undangan via Custom Link." },
-                    { icon: <CheckCircle2 className="w-5 h-5 text-pink-400" />, title: "RSVP & Guestbook", desc: "Sistem buku tamu online terintegrasi ke Google Spreadsheet." },
-                    { icon: <ImageIcon className="w-5 h-5 text-pink-400" />, title: "Multimedia Experience", desc: "Galeri foto sinematik dan pemutar musik latar." },
-                    { icon: <Video className="w-5 h-5 text-pink-400" />, title: "Video Invitation", desc: "Termasuk pembuatan video undangan untuk media sosial." }
-                  ].map((feature, i) => (
-                    <li key={i} className="flex gap-4">
-                      <div className="mt-1 p-2.5 rounded-xl bg-white/10 border border-white/10 h-fit backdrop-blur-md">{feature.icon}</div>
-                      <div>
-                        <h4 className="font-semibold text-slate-100 text-base">{feature.title}</h4>
-                        <p className="text-slate-400 text-sm mt-1 leading-relaxed">{feature.desc}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-
-                <a 
-                  href={WHATSAPP_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex px-8 py-4 rounded-full bg-pink-500/75 hover:bg-pink-400/75 text-white font-bold items-center justify-center gap-2 transition-all hover:scale-105 shadow-[0_0_30px_-5px_rgba(236,72,153,0.4)] backdrop-blur-sm w-fit"
-                >
-                  Tertarik
-                  <ArrowRight className="w-5 h-5" />
-                </a>
-              </div>
-            </motion.div>
-          </div>
+                      <a 
+                        href={WHATSAPP_LINK}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex px-8 py-4 rounded-full ${theme.button} text-white font-bold items-center justify-center gap-2 transition-all hover:scale-105 ${theme.shadow} backdrop-blur-sm w-fit`}
+                      >
+                        Tertarik
+                        <ArrowRight className="w-5 h-5" />
+                      </a>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
 
@@ -296,7 +287,12 @@ export default function Home() {
           ) : (
             <div className="columns-1 md:columns-2 lg:columns-3 gap-4 md:gap-6">
               {portfolioItems.map((item, index) => (
-                <ProjectCard key={item.id} item={item} index={index} />
+                <ProjectCard 
+                  key={item.id} 
+                  item={item} 
+                  index={index} 
+                  onOpenLightbox={(item, idx) => setLightboxData({ item, initialIndex: idx })} 
+                />
               ))}
             </div>
           )}
@@ -513,6 +509,13 @@ export default function Home() {
         </div>
       </footer>
       </div>
+
+      {/* Lightbox */}
+      <AnimatePresence>
+        {lightboxData && (
+          <Lightbox data={lightboxData} onClose={() => setLightboxData(null)} />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -547,7 +550,7 @@ function FAQItem({ question, answer }: { key?: React.Key, question: string, answ
   );
 }
 
-function ProjectCard({ item, index }: { key?: React.Key, item: any, index: number }) {
+function ProjectCard({ item, index, onOpenLightbox }: { key?: React.Key, item: any, index: number, onOpenLightbox: (item: any, index: number) => void }) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const handleDragEnd = (e: any, { offset }: any) => {
@@ -559,13 +562,21 @@ function ProjectCard({ item, index }: { key?: React.Key, item: any, index: numbe
   };
 
   const handleClick = (e: React.MouseEvent) => {
-    // Prevent click if it was a drag (framer-motion usually handles this, but just in case)
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - rect.left;
-    if (x > rect.width / 2) {
+    const width = rect.width;
+    
+    if (x < width * 0.25) {
+      // Left 25%
+      setCurrentIndex((prev) => (prev - 1 + item.images.length) % item.images.length);
+    } else if (x > width * 0.75) {
+      // Right 25%
       setCurrentIndex((prev) => (prev + 1) % item.images.length);
     } else {
-      setCurrentIndex((prev) => (prev - 1 + item.images.length) % item.images.length);
+      // Middle 50%
+      if (onOpenLightbox) {
+        onOpenLightbox(item, currentIndex);
+      }
     }
   };
 
@@ -615,6 +626,73 @@ function ProjectCard({ item, index }: { key?: React.Key, item: any, index: numbe
             aria-label={`Go to slide ${i + 1}`}
           />
         ))}
+      </div>
+    </motion.div>
+  );
+}
+
+function Lightbox({ data, onClose }: { data: { item: any, initialIndex: number }, onClose: () => void }) {
+  const [currentIndex, setCurrentIndex] = useState(data.initialIndex);
+  const { item } = data;
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft') setCurrentIndex((prev) => (prev - 1 + item.images.length) % item.images.length);
+      if (e.key === 'ArrowRight') setCurrentIndex((prev) => (prev + 1) % item.images.length);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [item.images.length, onClose]);
+
+  const handlePrev = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setCurrentIndex((prev) => (prev - 1 + item.images.length) % item.images.length);
+  };
+
+  const handleNext = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setCurrentIndex((prev) => (prev + 1) % item.images.length);
+  };
+
+  return (
+    <motion.div 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 backdrop-blur-md" 
+      onClick={onClose}
+    >
+      <button onClick={onClose} className="absolute top-6 right-6 text-white/70 hover:text-white z-50 p-2 bg-white/10 hover:bg-white/20 rounded-full transition-colors">
+        <X className="w-6 h-6" />
+      </button>
+      
+      {item.images.length > 1 && (
+        <button onClick={handlePrev} className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 text-white/70 hover:text-white z-50 p-3 bg-white/10 hover:bg-white/20 rounded-full transition-colors">
+          <ChevronLeft className="w-8 h-8" />
+        </button>
+      )}
+
+      <motion.img 
+        key={currentIndex}
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.2 }}
+        src={item.images[currentIndex]} 
+        alt={item.title} 
+        className="max-w-[90vw] max-h-[85vh] object-contain rounded-lg shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+        referrerPolicy="no-referrer"
+      />
+
+      {item.images.length > 1 && (
+        <button onClick={handleNext} className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 text-white/70 hover:text-white z-50 p-3 bg-white/10 hover:bg-white/20 rounded-full transition-colors">
+          <ChevronRight className="w-8 h-8" />
+        </button>
+      )}
+
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/90 bg-black/50 backdrop-blur-md px-4 py-2 rounded-full text-sm font-medium border border-white/10">
+        {currentIndex + 1} / {item.images.length}
       </div>
     </motion.div>
   );
