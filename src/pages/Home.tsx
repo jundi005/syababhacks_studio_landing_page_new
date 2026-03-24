@@ -27,7 +27,7 @@ import {
 import { usePortfolio } from '../hooks/usePortfolio';
 import { useServices } from '../hooks/useServices';
 
-const WHATSAPP_NUMBER = "6281234567890"; // Replace with actual number
+const WHATSAPP_NUMBER = "6282134342089"; // Replace with actual number
 const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=Halo%20Syababhacks%20Studio,%20saya%20ingin%20konsultasi%20pembuatan%20website.`;
 const LOGO_URL = "https://i.ibb.co.com/DfzG89Kc/syababhacks-transparent-logo-3.png";
 
@@ -471,20 +471,20 @@ export default function Home() {
                   WhatsApp
                 </a>
                 <a 
-                  href="https://instagram.com/syababhacks"
+                  href="https://www.instagram.com/syababhacks.id/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-slate-400 hover:text-emerald-400 transition-colors flex items-center gap-3 text-sm font-medium w-fit"
                 >
                   <Instagram className="w-4 h-4" />
-                  @syababhacks
+                  @syababhacks.id
                 </a>
                 <a 
-                  href="tel:+6281234567890"
+                  href="tel:+6282134342089"
                   className="text-slate-400 hover:text-emerald-400 transition-colors flex items-center gap-3 text-sm font-medium w-fit"
                 >
                   <Phone className="w-4 h-4" />
-                  +62 812-3456-7890
+                  0821-3434-2089
                 </a>
               </div>
               
@@ -492,7 +492,7 @@ export default function Home() {
                 <h4 className="text-slate-100 font-semibold mb-1">Alamat</h4>
                 <div className="text-slate-400 flex items-start gap-3 text-sm font-medium leading-relaxed">
                   <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-slate-500" />
-                  <span>Jl. Teknologi Cerdas No. 123,<br/>Jakarta Selatan, Indonesia</span>
+                  <span>Karang Agung, Lubai Ulu,<br/>Muara Enim, Sumatera Selatan</span>
                 </div>
               </div>
             </div>
@@ -502,9 +502,6 @@ export default function Home() {
             <p className="text-slate-500 text-xs md:text-sm font-light text-center md:text-left">
               © 2026 Syababhacks Studio. All rights reserved.
             </p>
-            <a href="/admin" className="text-slate-500 hover:text-emerald-400 text-xs md:text-sm transition-colors">
-              Admin Panel
-            </a>
           </div>
         </div>
       </footer>
