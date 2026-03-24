@@ -1,6 +1,45 @@
 import { useState, useEffect } from 'react';
-import { db } from '../firebase';
+import { db, auth } from '../firebase';
 import { collection, onSnapshot, doc, addDoc, updateDoc, deleteDoc, serverTimestamp, query, orderBy } from 'firebase/firestore';
+
+enum OperationType {
+  CREATE = 'create',
+  UPDATE = 'update',
+  DELETE = 'delete',
+  LIST = 'list',
+  GET = 'get',
+  WRITE = 'write',
+}
+
+interface FirestoreErrorInfo {
+  error: string;
+  operationType: OperationType;
+  path: string | null;
+  authInfo: any;
+}
+
+function handleFirestoreError(error: unknown, operationType: OperationType, path: string | null) {
+  const errInfo: FirestoreErrorInfo = {
+    error: error instanceof Error ? error.message : String(error),
+    authInfo: {
+      userId: auth.currentUser?.uid,
+      email: auth.currentUser?.email,
+      emailVerified: auth.currentUser?.emailVerified,
+      isAnonymous: auth.currentUser?.isAnonymous,
+      tenantId: auth.currentUser?.tenantId,
+      providerInfo: auth.currentUser?.providerData.map(provider => ({
+        providerId: provider.providerId,
+        displayName: provider.displayName,
+        email: provider.email,
+        photoUrl: provider.photoURL
+      })) || []
+    },
+    operationType,
+    path
+  }
+  console.error('Firestore Error: ', JSON.stringify(errInfo));
+  throw new Error(JSON.stringify(errInfo));
+}
 
 export interface PortfolioItem {
   id: string;
@@ -26,8 +65,8 @@ export function usePortfolio() {
       setItems(fetchedItems);
       setLoading(false);
     }, (err) => {
-      console.error("Firestore error:", err);
       setLoading(false);
+      handleFirestoreError(err, OperationType.LIST, 'portfolio');
     });
 
     return () => unsubscribe();
@@ -40,8 +79,7 @@ export function usePortfolio() {
         createdAt: serverTimestamp()
       });
     } catch (err) {
-      console.error("Error adding item:", err);
-      throw err;
+      handleFirestoreError(err, OperationType.CREATE, 'portfolio');
     }
   };
 
@@ -50,8 +88,7 @@ export function usePortfolio() {
       const itemRef = doc(db, 'portfolio', id);
       await updateDoc(itemRef, updatedItem);
     } catch (err) {
-      console.error("Error updating item:", err);
-      throw err;
+      handleFirestoreError(err, OperationType.UPDATE, `portfolio/${id}`);
     }
   };
 
@@ -59,8 +96,7 @@ export function usePortfolio() {
     try {
       await deleteDoc(doc(db, 'portfolio', id));
     } catch (err) {
-      console.error("Error deleting item:", err);
-      throw err;
+      handleFirestoreError(err, OperationType.DELETE, `portfolio/${id}`);
     }
   };
 
@@ -136,7 +172,7 @@ export function usePortfolio() {
         });
       }
     } catch (err) {
-      console.error("Error seeding default items:", err);
+      handleFirestoreError(err, OperationType.CREATE, 'portfolio');
     }
   };
 

@@ -53,12 +53,23 @@ export default function Admin() {
   };
 
   const handleSave = async () => {
-    if (isAdding) {
-      await addItem(formData);
-    } else if (editingId !== null) {
-      await updateItem(editingId, formData);
+    try {
+      if (isAdding) {
+        await addItem(formData);
+        alert('Karya berhasil ditambahkan!');
+      } else if (editingId !== null) {
+        await updateItem(editingId, formData);
+        alert('Karya berhasil diperbarui!');
+      }
+      handleCancel();
+    } catch (error: any) {
+      let errorMessage = error.message;
+      try {
+        const parsed = JSON.parse(error.message);
+        errorMessage = parsed.error;
+      } catch (e) {}
+      alert(`Gagal menyimpan karya. Pastikan Anda login dengan email admin (assuddy005@gmail.com). Error: ${errorMessage}`);
     }
-    handleCancel();
   };
 
   const handleAddImage = () => {
@@ -287,9 +298,19 @@ export default function Admin() {
                     <Edit2 className="w-5 h-5" />
                   </button>
                   <button 
-                    onClick={() => {
+                    onClick={async () => {
                       if(confirm('Yakin ingin menghapus karya ini?')) {
-                        deleteItem(item.id);
+                        try {
+                          await deleteItem(item.id);
+                          alert('Karya berhasil dihapus!');
+                        } catch (error: any) {
+                          let errorMessage = error.message;
+                          try {
+                            const parsed = JSON.parse(error.message);
+                            errorMessage = parsed.error;
+                          } catch (e) {}
+                          alert(`Gagal menghapus karya. Pastikan Anda login dengan email admin (assuddy005@gmail.com). Error: ${errorMessage}`);
+                        }
                       }
                     }}
                     className="flex-1 sm:flex-none p-3 bg-red-500/10 text-red-400 hover:bg-red-500/20 rounded-xl transition-colors flex items-center justify-center"
@@ -306,9 +327,19 @@ export default function Admin() {
                 <ImageIcon className="w-12 h-12 mx-auto mb-4 opacity-50" />
                 <p>Belum ada karya di portofolio.</p>
                 <button 
-                  onClick={() => {
+                  onClick={async () => {
                     if(confirm('Tambahkan data portofolio bawaan (default) ke database?')) {
-                      resetToDefault();
+                      try {
+                        await resetToDefault();
+                        alert('Data bawaan berhasil ditambahkan!');
+                      } catch (error: any) {
+                        let errorMessage = error.message;
+                        try {
+                          const parsed = JSON.parse(error.message);
+                          errorMessage = parsed.error;
+                        } catch (e) {}
+                        alert(`Gagal menambahkan data bawaan. Pastikan Anda login dengan email admin (assuddy005@gmail.com). Error: ${errorMessage}`);
+                      }
                     }
                   }}
                   className="mt-6 px-6 py-2 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 rounded-full transition-colors text-sm font-medium"
