@@ -106,11 +106,66 @@ export function useServices() {
     }
   };
 
+  const resetToDefault = async () => {
+    if (items.length > 0) {
+      console.log("Database not empty, skipping seed.");
+      return;
+    }
+    
+    const DEFAULT_SERVICES = [
+      {
+        title: "Landing Page UMKM",
+        description: "Website satu halaman elegan untuk menampilkan produk, profil produk, testimoni, dan tombol langsung terhubung ke WhatsApp.",
+        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop",
+        themeColor: "cyan",
+        features: [
+          { title: "Katalog Produk", desc: "Tampilkan menu atau produk andalan", iconName: "LayoutDashboard" },
+          { title: "Direct WhatsApp", desc: "Satu klik langsung chat", iconName: "Smartphone" },
+          { title: "Responsive Design", desc: "Sempurna di HP maupun Laptop", iconName: "Globe" }
+        ]
+      },
+      {
+        title: "Web Undangan Digital",
+        description: "Bagikan momen bahagiamu dengan desain menawan, mudah diakses, tanpa batasan jumlah tamu, dan langsung ke perangkat mereka.",
+        image: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2369&auto=format&fit=crop",
+        themeColor: "pink",
+        features: [
+          { title: "Tanpa Batas Tamu", desc: "Bebas sebar undangan sebanyaknya", iconName: "Users" },
+          { title: "Hitung Mundur", desc: "Waktu menuju hari H", iconName: "CheckCircle2" },
+          { title: "Galeri Foto", desc: "Tampilkan momen pre-wedding", iconName: "ImageIcon" }
+        ]
+      },
+      {
+        title: "Mini Admin Panel & Form",
+        description: "Sistem pendataan sederhana, formulir pendaftaran acara komunal, atau dashboard mini untuk absensi khusus UMKM.",
+        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2370&auto=format&fit=crop",
+        themeColor: "amber",
+        features: [
+          { title: "Kelola Data", desc: "Lihat siapa saja yang mendaftar", iconName: "Users" },
+          { title: "Akses Mandiri", desc: "Ubah isi kapan saja di mana saja", iconName: "Settings" },
+          { title: "Aman & Cepat", desc: "Sistem dibangun modern", iconName: "Zap" }
+        ]
+      }
+    ];
+
+    try {
+      for (const item of DEFAULT_SERVICES) {
+        await addDoc(collection(db, 'services'), {
+          ...item,
+          createdAt: serverTimestamp()
+        });
+      }
+    } catch (err) {
+      handleFirestoreError(err, OperationType.CREATE, 'services');
+    }
+  };
+
   return {
     items,
     loading,
     addItem,
     updateItem,
-    deleteItem
+    deleteItem,
+    resetToDefault
   };
 }

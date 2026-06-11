@@ -108,9 +108,9 @@ export function usePortfolio() {
     
     const DEFAULT_PORTFOLIO_ITEMS = [
       {
-        title: "E-Commerce Dashboard",
-        category: "Business & Professional",
-        categoryColor: "text-cyan-400",
+        title: "Katalog UMKM Kuliner",
+        category: "Katalog & UMKM",
+        categoryColor: "text-[#00F0FF]",
         images: [
           "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2370&auto=format&fit=crop",
           "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop",
@@ -119,9 +119,9 @@ export function usePortfolio() {
         className: "md:col-span-2 md:row-span-2"
       },
       {
-        title: "Elegant Theme",
+        title: "Undangan Digital Eksklusif",
         category: "Personal & Wedding",
-        categoryColor: "text-pink-400",
+        categoryColor: "text-[#BC13FE]",
         images: [
           "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2370&auto=format&fit=crop",
           "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2369&auto=format&fit=crop",
@@ -130,9 +130,9 @@ export function usePortfolio() {
         className: ""
       },
       {
-        title: "Company Profile",
-        category: "Business & Professional",
-        categoryColor: "text-cyan-400",
+        title: "Company Profile Agensi",
+        category: "Business & Digital",
+        categoryColor: "text-[#00F0FF]",
         images: [
           "https://images.unsplash.com/photo-1555421689-491a97ff2040?q=80&w=2370&auto=format&fit=crop",
           "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2400&auto=format&fit=crop",
@@ -141,9 +141,9 @@ export function usePortfolio() {
         className: ""
       },
       {
-        title: "Custom Web App",
-        category: "Business & Professional",
-        categoryColor: "text-emerald-400",
+        title: "Sistem Order Sederhana",
+        category: "Business & Digital",
+        categoryColor: "text-[#00F0FF]",
         images: [
           "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?q=80&w=2370&auto=format&fit=crop",
           "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2372&auto=format&fit=crop",
@@ -152,9 +152,9 @@ export function usePortfolio() {
         className: "md:col-span-2"
       },
       {
-        title: "Rustic Theme",
+        title: "Undangan Digital Rustic",
         category: "Personal & Wedding",
-        categoryColor: "text-pink-400",
+        categoryColor: "text-[#BC13FE]",
         images: [
           "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=2370&auto=format&fit=crop",
           "https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2370&auto=format&fit=crop",
