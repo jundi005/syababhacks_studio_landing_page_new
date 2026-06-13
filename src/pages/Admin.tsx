@@ -164,8 +164,8 @@ export default function Admin() {
         let width = img.width;
         let height = img.height;
 
-        const MAX_WIDTH = 1200;
-        const MAX_HEIGHT = 1200;
+        const MAX_WIDTH = 1920;
+        const MAX_HEIGHT = 1920;
 
         if (width > height) {
           if (width > MAX_WIDTH) {
@@ -184,7 +184,7 @@ export default function Admin() {
         const ctx = canvas.getContext("2d");
         ctx?.drawImage(img, 0, 0, width, height);
 
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.7);
+        const dataUrl = canvas.toDataURL("image/webp", 0.85);
 
         const newImages = [...portfolioData.images];
         newImages[idx] = dataUrl;
@@ -258,8 +258,8 @@ export default function Admin() {
         let width = img.width;
         let height = img.height;
 
-        const MAX_WIDTH = 1200;
-        const MAX_HEIGHT = 1200;
+        const MAX_WIDTH = 1920;
+        const MAX_HEIGHT = 1920;
 
         if (width > height) {
           if (width > MAX_WIDTH) {
@@ -278,7 +278,7 @@ export default function Admin() {
         const ctx = canvas.getContext("2d");
         ctx?.drawImage(img, 0, 0, width, height);
 
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.7);
+        const dataUrl = canvas.toDataURL("image/webp", 0.85);
 
         setServiceData((prev) => ({
           ...prev,
@@ -685,6 +685,9 @@ export default function Admin() {
                           </option>
                           <option value="aspect-video">
                             Memanjang / Layar Lebar (16:9)
+                          </option>
+                          <option value="aspect-[9/16]">
+                            Layar HP / Potret Penuh (9:16)
                           </option>
                           <option value="aspect-[2/3]">
                             Potret Panjang (2:3)
