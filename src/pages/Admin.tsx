@@ -276,6 +276,35 @@ export default function Admin() {
     );
   }
 
+  if (user.email !== "assuddy005@gmail.com") {
+    return (
+      <div className="min-h-screen bg-[#051424] text-slate-50 font-sans p-6 md:p-12 flex flex-col items-center justify-center">
+        <div className="max-w-md w-full bg-[#0f172a]/50 border border-red-500/20 rounded-2xl p-8 backdrop-blur-sm text-center">
+          <div className="w-16 h-16 bg-red-500/10 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <X className="w-8 h-8" />
+          </div>
+          <h1 className="text-2xl font-bold text-white mb-4">Akses Ditolak</h1>
+          <p className="text-slate-400 mb-8">
+            Akun <strong className="text-slate-300">{user.email}</strong> tidak memiliki izin untuk mengakses halaman Admin. Pastikan Anda login dengan akun admin yang terdaftar.
+          </p>
+          <button
+            onClick={logout}
+            className="w-full px-6 py-3 bg-red-500 hover:bg-red-400 text-slate-950 font-bold rounded-xl flex items-center justify-center gap-3 transition-colors"
+          >
+            <LogOut className="w-5 h-5" />
+            Logout & Ganti Akun
+          </button>
+          <Link
+            to="/"
+            className="mt-6 inline-block text-sm text-slate-500 hover:text-emerald-400"
+          >
+            Kembali ke Beranda
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#051424] text-slate-50 font-sans p-6 md:p-12">
       <div className="max-w-5xl mx-auto">
