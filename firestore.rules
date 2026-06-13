@@ -84,12 +84,14 @@ service cloud.firestore {
 
     // Domain Validators
     function isValidPortfolioItem() {
-      return hasRequiredFields(['title', 'category', 'categoryColor', 'images', 'createdAt']) &&
-             hasOnlyAllowedFields(['title', 'category', 'categoryColor', 'images', 'className', 'createdAt']) &&
+      return hasRequiredFields(['title', 'category', 'categoryColor', 'images', 'size', 'orientation', 'createdAt']) &&
+             request.resource.data.keys().hasOnly(['title', 'category', 'categoryColor', 'images', 'size', 'orientation', 'createdAt', 'className']) &&
              isValidString('title', 1, 100) &&
              isValidString('category', 1, 50) &&
              isValidString('categoryColor', 1, 50) &&
-             (!('className' in request.resource.data) || isValidString('className', 0, 50)) &&
+             (request.resource.data.size in ['small', 'large']) &&
+             (request.resource.data.orientation in ['landscape', 'portrait', 'square']) &&
+             (!('className' in request.resource.data) || request.resource.data.className is string) &&
              isValidImageList() &&
              request.resource.data.createdAt is timestamp;
     }

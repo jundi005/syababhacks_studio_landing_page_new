@@ -13,10 +13,11 @@
           "items": { "type": "string" },
           "description": "Array of image URLs"
         },
-        "className": { "type": "string", "description": "Optional grid class" },
+        "size": { "type": "string", "enum": ["small", "large"], "description": "Size of the portfolio image grid" },
+        "orientation": { "type": "string", "enum": ["landscape", "portrait", "square"], "description": "Orientation of the aspect ratio" },
         "createdAt": { "type": "timestamp", "description": "Creation time" }
       },
-      "required": ["title", "category", "categoryColor", "images", "createdAt"]
+      "required": ["title", "category", "categoryColor", "images", "size", "orientation", "createdAt"]
     },
     "User": {
       "title": "User",

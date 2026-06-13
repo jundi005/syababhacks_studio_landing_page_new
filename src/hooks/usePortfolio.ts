@@ -47,7 +47,8 @@ export interface PortfolioItem {
   category: string;
   categoryColor: string;
   images: string[];
-  className: string;
+  size: 'small' | 'large';
+  orientation: 'landscape' | 'portrait' | 'square';
   createdAt?: any;
 }
 
@@ -110,57 +111,62 @@ export function usePortfolio() {
       {
         title: "Katalog UMKM Kuliner",
         category: "Katalog & UMKM",
-        categoryColor: "text-[#00F0FF]",
+        categoryColor: "text-[#4edea3]",
         images: [
           "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2370&auto=format&fit=crop",
           "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop",
           "https://images.unsplash.com/photo-1558769132-cb1fac084092?q=80&w=2400&auto=format&fit=crop"
         ],
-        className: "md:col-span-2 md:row-span-2"
+        size: "large",
+        orientation: "landscape"
       },
       {
         title: "Undangan Digital Eksklusif",
         category: "Personal & Wedding",
-        categoryColor: "text-[#BC13FE]",
+        categoryColor: "text-[#4edea3]",
         images: [
           "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2370&auto=format&fit=crop",
           "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2369&auto=format&fit=crop",
           "https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=2400&auto=format&fit=crop"
         ],
-        className: ""
+        size: "small",
+        orientation: "landscape"
       },
       {
         title: "Company Profile Agensi",
         category: "Business & Digital",
-        categoryColor: "text-[#00F0FF]",
+        categoryColor: "text-[#4edea3]",
         images: [
           "https://images.unsplash.com/photo-1555421689-491a97ff2040?q=80&w=2370&auto=format&fit=crop",
           "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2400&auto=format&fit=crop",
           "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2400&auto=format&fit=crop"
         ],
-        className: ""
+        size: "small",
+        orientation: "landscape"
       },
       {
         title: "Sistem Order Sederhana",
         category: "Business & Digital",
-        categoryColor: "text-[#00F0FF]",
+        categoryColor: "text-[#4edea3]",
         images: [
           "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?q=80&w=2370&auto=format&fit=crop",
           "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2372&auto=format&fit=crop",
           "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=2376&auto=format&fit=crop"
         ],
-        className: "md:col-span-2"
+        size: "large",
+        orientation: "landscape"
       },
       {
         title: "Undangan Digital Rustic",
         category: "Personal & Wedding",
-        categoryColor: "text-[#BC13FE]",
+        categoryColor: "text-[#4edea3]",
         images: [
           "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=2370&auto=format&fit=crop",
           "https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2370&auto=format&fit=crop",
           "https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=2370&auto=format&fit=crop"
         ],
-        className: ""
+        size: "small",
+        orientation: "landscape"
       }
     ];
 

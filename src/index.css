@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   
-  --color-background: #131314;
-  --color-surface: #1c1b1c;
-  --color-neon-cyan: #00F0FF;
-  --color-electric-purple: #BC13FE;
-  --color-deep-charcoal: #121214;
+  --color-background: #051424;
+  --color-surface: #0f172a;
+  --color-neon-cyan: #4edea3;
+  --color-electric-purple: #4edea3;
+  --color-deep-charcoal: #010f1f;
 }
 
 @layer utilities {
@@ -33,27 +33,28 @@
     background: rgba(255, 255, 255, 0.02);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
   }
   .glass-panel:hover, .group:hover .glass-panel-hover {
-    box-shadow: 0 0 30px rgba(0, 240, 255, 0.15), inset 0 0 20px rgba(188, 19, 254, 0.05);
-    border-color: rgba(0, 240, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.03);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
   }
   
   .text-gradient-primary {
-    background: linear-gradient(to right, #00F0FF, #BC13FE);
+    background: linear-gradient(to right, #4edea3, #6ffbbe);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
   .bg-gradient-primary {
-    background: linear-gradient(135deg, #00F0FF 0%, #BC13FE 100%);
+    background: #4edea3;
+    color: #003824; /* on-primary */
   }
   
   .mesh-bg {
-    background: linear-gradient(-45deg, rgba(0,240,255,0.05), rgba(188,19,254,0.05), rgba(1,3,13,1), rgba(1,3,13,1));
-    background-size: 400% 400%;
-    animation: meshGradient 15s ease infinite;
+    background: radial-gradient(circle at top, rgba(255, 255, 255, 0.03) 0%, transparent 60%), #01060e;
   }
 }
 
