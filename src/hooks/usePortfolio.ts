@@ -49,6 +49,12 @@ export interface PortfolioItem {
   images: string[];
   size: 'small' | 'large';
   orientation: 'landscape' | 'portrait' | 'square';
+  gridColumnSpan?: string;
+  gridRowSpan?: string;
+  aspectRatio?: string;
+  borderRadius?: string;
+  order?: number;
+  className?: string; // For general custom CSS classes if any
   createdAt?: any;
 }
 
@@ -63,6 +69,17 @@ export function usePortfolio() {
         id: doc.id,
         ...doc.data()
       })) as PortfolioItem[];
+
+      // Urutkan berdasarkan "order" secara kustom, jika tidak ada, biarkan berdasar urutan bawaan
+      fetchedItems.sort((a, b) => {
+        const orderA = a.order !== undefined && a.order !== null ? a.order : Number.MAX_SAFE_INTEGER;
+        const orderB = b.order !== undefined && b.order !== null ? b.order : Number.MAX_SAFE_INTEGER;
+        if (orderA !== orderB) {
+          return orderA - orderB;
+        }
+        return 0; // Tetap ikuti urutan createdAt dari Firestore jika order sama
+      });
+
       setItems(fetchedItems);
       setLoading(false);
     }, (err) => {

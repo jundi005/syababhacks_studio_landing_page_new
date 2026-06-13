@@ -120,6 +120,12 @@ export default function Admin() {
       images: [...item.images],
       size: item.size || "small",
       orientation: item.orientation || "landscape",
+      gridColumnSpan: item.gridColumnSpan || "",
+      gridRowSpan: item.gridRowSpan || "",
+      aspectRatio: item.aspectRatio || "",
+      borderRadius: item.borderRadius || "",
+      order: item.order,
+      className: item.className || "",
     });
   };
 
@@ -133,6 +139,12 @@ export default function Admin() {
       images: [""],
       size: "small",
       orientation: "landscape",
+      gridColumnSpan: "",
+      gridRowSpan: "",
+      aspectRatio: "",
+      borderRadius: "",
+      order: undefined,
+      className: "",
     });
   };
 
@@ -362,6 +374,12 @@ export default function Admin() {
                     images: [""],
                     size: "small",
                     orientation: "landscape",
+                    gridColumnSpan: "",
+                    gridRowSpan: "",
+                    aspectRatio: "",
+                    borderRadius: "",
+                    order: undefined,
+                    className: "",
                   });
                 }}
                 className="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl flex items-center gap-2 transition-colors"
@@ -468,6 +486,108 @@ export default function Admin() {
                       <option value="square">Square (Kotak)</option>
                     </select>
                   </div>
+                </div>
+
+                {/* Detail Tataletak Section */}
+                <div className="border border-emerald-500/20 rounded-2xl p-6 mb-8 bg-[#051424]/50">
+                  <h3 className="text-lg font-bold text-white mb-4">Pengaturan Tataletak Lanjutan (Opsional)</h3>
+                  <p className="text-sm text-slate-400 mb-6">Kostumisasi ukuran grid, kelengkungan sudut, rasio, dan urutan untuk mengatur tata letak yang presisi.</p>
+                  
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-sm font-medium text-slate-400 mb-2">
+                      Lebar Grid (Kolom)
+                    </label>
+                    <select
+                      value={portfolioData.gridColumnSpan || ""}
+                      onChange={(e) => setPortfolioData({ ...portfolioData, gridColumnSpan: e.target.value })}
+                      className="w-full bg-[#051424] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition-colors"
+                    >
+                      <option value="">Otomatis (Bawaan)</option>
+                      <option value="md:col-span-1">Lebar 1 Kotak (Standar)</option>
+                      <option value="md:col-span-2">Lebar 2 Kotak (Lebih Lebar)</option>
+                      <option value="md:col-span-3">Lebar 3 Kotak (Sangat Lebar)</option>
+                      <option value="md:col-span-full">Lebar Penuh (Sepanjang Layar)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-400 mb-2">
+                      Tinggi Grid (Baris)
+                    </label>
+                    <select
+                      value={portfolioData.gridRowSpan || ""}
+                      onChange={(e) => setPortfolioData({ ...portfolioData, gridRowSpan: e.target.value })}
+                      className="w-full bg-[#051424] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition-colors"
+                    >
+                      <option value="">Otomatis (Bawaan)</option>
+                      <option value="md:row-span-1">Tinggi 1 Kotak (Standar)</option>
+                      <option value="md:row-span-2">Tinggi 2 Kotak (Lebih Tinggi)</option>
+                      <option value="md:row-span-3">Tinggi 3 Kotak (Sangat Tinggi)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-400 mb-2">
+                      Rasio Gambar (Aspect Ratio)
+                    </label>
+                    <select
+                      value={portfolioData.aspectRatio || ""}
+                      onChange={(e) => setPortfolioData({ ...portfolioData, aspectRatio: e.target.value })}
+                      className="w-full bg-[#051424] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition-colors"
+                    >
+                      <option value="">Mengikuti Pengaturan Orientasi</option>
+                      <option value="aspect-[4/3]">Standar (4:3)</option>
+                      <option value="aspect-[3/4]">Potret (3:4)</option>
+                      <option value="aspect-square">Kotak Sempurna (1:1)</option>
+                      <option value="aspect-video">Memanjang / Layar Lebar (16:9)</option>
+                      <option value="aspect-[2/3]">Potret Panjang (2:3)</option>
+                      <option value="aspect-[3/2]">Lanskap Lebar (3:2)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-400 mb-2">
+                      Kelengkungan Sudut (Border Radius)
+                    </label>
+                    <select
+                      value={portfolioData.borderRadius || ""}
+                      onChange={(e) => setPortfolioData({ ...portfolioData, borderRadius: e.target.value })}
+                      className="w-full bg-[#051424] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition-colors"
+                    >
+                      <option value="">Otomatis (Tampilan Bawaan)</option>
+                      <option value="rounded-none">Sudut Tajam (Kotak Kaku)</option>
+                      <option value="rounded-md">Sedikit Melengkung</option>
+                      <option value="rounded-xl">Melengkung Menengah</option>
+                      <option value="rounded-[2rem]">Melengkung Standar Tema</option>
+                      <option value="rounded-3xl">Melengkung Lebar</option>
+                      <option value="rounded-full">Membulat Penuh (Seperti Pil / Oval)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-400 mb-2">
+                      Nomor Urutan Tampil (Order)
+                    </label>
+                    <input
+                      type="number"
+                      value={portfolioData.order === undefined ? "" : portfolioData.order}
+                      onChange={(e) => setPortfolioData({ ...portfolioData, order: e.target.value ? parseInt(e.target.value) : undefined })}
+                      className="w-full bg-[#051424] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition-colors"
+                      placeholder="Contoh: 1, 2, 3..."
+                    />
+                    <p className="text-xs text-slate-500 mt-1">Isi 1, 2, 3.. untuk urutan kustom yang paling awal.</p>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-slate-400 mb-2">
+                      Lainnya (Custom CSS Classes)
+                    </label>
+                    <input
+                      type="text"
+                      value={portfolioData.className || ""}
+                      onChange={(e) => setPortfolioData({ ...portfolioData, className: e.target.value })}
+                      className="w-full bg-[#051424] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition-colors"
+                      placeholder="Contoh: shadow-2xl rotate-2"
+                    />
+                    <p className="text-xs text-slate-500 mt-1">Tambahkan kelas spesifik TailwindCSS lainnya disini.</p>
+                  </div>
+                </div>
                 </div>
 
                 <div className="mb-8">

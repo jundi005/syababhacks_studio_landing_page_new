@@ -828,11 +828,19 @@ function ProjectCard({ item, index, onOpenLightbox }: { key?: React.Key, item: a
 
   const isLarge = item.size ? item.size === 'large' : (index % 4 === 0 || index % 4 === 3);
   
-  let aspectClass = "aspect-[4/3]";
-  if (item.orientation === 'portrait') aspectClass = "aspect-[3/4]";
-  else if (item.orientation === 'square') aspectClass = "aspect-square";
-  else if (item.orientation === 'landscape') aspectClass = "aspect-[4/3] md:aspect-[16/9]";
-  else aspectClass = isLarge ? "aspect-[4/3] md:aspect-[16/9]" : "aspect-[4/3]";
+  let aspectClass = item.aspectRatio || "";
+  if (!aspectClass) {
+    if (item.orientation === 'portrait') aspectClass = "aspect-[3/4]";
+    else if (item.orientation === 'square') aspectClass = "aspect-square";
+    else if (item.orientation === 'landscape') aspectClass = "aspect-[4/3] md:aspect-[16/9]";
+    else aspectClass = isLarge ? "aspect-[4/3] md:aspect-[16/9]" : "aspect-[4/3]";
+  }
+
+  const colSpanClass = item.gridColumnSpan || (isLarge ? "md:col-span-2" : "md:col-span-1");
+  const rowSpanClass = item.gridRowSpan || "";
+  const borderRadiusClass = item.borderRadius || "rounded-[2rem]";
+  const customOrder = item.order !== undefined && item.order !== null ? { order: item.order } : {};
+  const additionalClass = item.className || "";
 
   return (
     <motion.div 
@@ -840,7 +848,8 @@ function ProjectCard({ item, index, onOpenLightbox }: { key?: React.Key, item: a
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.1 }}
-      className={`rounded-[2rem] overflow-hidden relative group border border-white/[0.12] cursor-pointer bg-[#050505] shadow-xl flex flex-col ${aspectClass} ${isLarge ? "md:col-span-2" : "md:col-span-1"}`}
+      className={`${borderRadiusClass} overflow-hidden relative group border border-white/[0.12] cursor-pointer bg-[#050505] shadow-xl flex flex-col ${aspectClass} ${colSpanClass} ${rowSpanClass} ${additionalClass}`}
+      style={customOrder}
       onClick={handleClick}
     >
       <motion.div 
