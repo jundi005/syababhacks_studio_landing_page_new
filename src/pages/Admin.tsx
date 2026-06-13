@@ -11,6 +11,7 @@ import {
   Image as ImageIcon,
   LogIn,
   LogOut,
+  Upload,
   LayoutDashboard,
   Settings,
   Smartphone,
@@ -148,6 +149,55 @@ export default function Admin() {
     });
   };
 
+  const handlePortfolioImageUpload = async (
+    event: React.ChangeEvent<HTMLInputElement>,
+    idx: number,
+  ) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        let width = img.width;
+        let height = img.height;
+
+        const MAX_WIDTH = 1200;
+        const MAX_HEIGHT = 1200;
+
+        if (width > height) {
+          if (width > MAX_WIDTH) {
+            height *= MAX_WIDTH / width;
+            width = MAX_WIDTH;
+          }
+        } else {
+          if (height > MAX_HEIGHT) {
+            width *= MAX_HEIGHT / height;
+            height = MAX_HEIGHT;
+          }
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx?.drawImage(img, 0, 0, width, height);
+
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.7);
+
+        const newImages = [...portfolioData.images];
+        newImages[idx] = dataUrl;
+        setPortfolioData((prev) => ({
+          ...prev,
+          images: newImages,
+        }));
+      };
+      img.src = e.target?.result as string;
+    };
+    reader.readAsDataURL(file);
+  };
+
   const handleSavePortfolio = async () => {
     try {
       if (isAddingPortfolio) {
@@ -192,6 +242,52 @@ export default function Admin() {
       themeColor: "cyan",
       features: [],
     });
+  };
+
+  const handleServiceImageUpload = async (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        let width = img.width;
+        let height = img.height;
+
+        const MAX_WIDTH = 1200;
+        const MAX_HEIGHT = 1200;
+
+        if (width > height) {
+          if (width > MAX_WIDTH) {
+            height *= MAX_WIDTH / width;
+            width = MAX_WIDTH;
+          }
+        } else {
+          if (height > MAX_HEIGHT) {
+            width *= MAX_HEIGHT / height;
+            height = MAX_HEIGHT;
+          }
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx?.drawImage(img, 0, 0, width, height);
+
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.7);
+
+        setServiceData((prev) => ({
+          ...prev,
+          image: dataUrl,
+        }));
+      };
+      img.src = e.target?.result as string;
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleSaveService = async () => {
@@ -297,7 +393,9 @@ export default function Admin() {
           </div>
           <h1 className="text-2xl font-bold text-white mb-4">Akses Ditolak</h1>
           <p className="text-slate-400 mb-8">
-            Akun <strong className="text-slate-300">{user.email}</strong> tidak memiliki izin untuk mengakses halaman Admin. Pastikan Anda login dengan akun admin yang terdaftar.
+            Akun <strong className="text-slate-300">{user.email}</strong> tidak
+            memiliki izin untuk mengakses halaman Admin. Pastikan Anda login
+            dengan akun admin yang terdaftar.
           </p>
           <button
             onClick={logout}
@@ -499,113 +597,201 @@ export default function Admin() {
 
                   {/* Detail Tataletak Section */}
                   <div className="border border-emerald-500/20 rounded-2xl p-6 mb-8 bg-[#051424]/50">
-                    <h3 className="text-lg font-bold text-white mb-4">Pengaturan Tataletak Lanjutan (Opsional)</h3>
-                    <p className="text-sm text-slate-400 mb-6">Kostumisasi ukuran grid, kelengkungan sudut, rasio, dan urutan untuk mengatur tata letak yang presisi.</p>
-                    
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-sm font-medium text-slate-400 mb-2">
-                        Lebar Grid (Kolom)
-                      </label>
-                      <select
-                        value={portfolioData.gridColumnSpan || ""}
-                        onChange={(e) => setPortfolioData({ ...portfolioData, gridColumnSpan: e.target.value })}
-                        className="w-full bg-[#051424] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition-colors"
-                      >
-                        <option value="">Otomatis (Bawaan)</option>
-                        <option value="md:col-span-1">Lebar 1 Kotak (Standar)</option>
-                        <option value="md:col-span-2">Lebar 2 Kotak (Lebih Lebar)</option>
-                        <option value="md:col-span-3">Lebar 3 Kotak (Sangat Lebar)</option>
-                        <option value="md:col-span-full">Lebar Penuh (Sepanjang Layar)</option>
-                      </select>
+                    <h3 className="text-lg font-bold text-white mb-4">
+                      Pengaturan Tataletak Lanjutan (Opsional)
+                    </h3>
+                    <p className="text-sm text-slate-400 mb-6">
+                      Kostumisasi ukuran grid, kelengkungan sudut, rasio, dan
+                      urutan untuk mengatur tata letak yang presisi.
+                    </p>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <label className="block text-sm font-medium text-slate-400 mb-2">
+                          Lebar Grid (Kolom)
+                        </label>
+                        <select
+                          value={portfolioData.gridColumnSpan || ""}
+                          onChange={(e) =>
+                            setPortfolioData({
+                              ...portfolioData,
+                              gridColumnSpan: e.target.value,
+                            })
+                          }
+                          className="w-full bg-[#051424] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition-colors"
+                        >
+                          <option value="">Otomatis (Bawaan)</option>
+                          <option value="md:col-span-1">
+                            Lebar 1 Kotak (Standar)
+                          </option>
+                          <option value="md:col-span-2">
+                            Lebar 2 Kotak (Lebih Lebar)
+                          </option>
+                          <option value="md:col-span-3">
+                            Lebar 3 Kotak (Sangat Lebar)
+                          </option>
+                          <option value="md:col-span-full">
+                            Lebar Penuh (Sepanjang Layar)
+                          </option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-slate-400 mb-2">
+                          Tinggi Grid (Baris)
+                        </label>
+                        <select
+                          value={portfolioData.gridRowSpan || ""}
+                          onChange={(e) =>
+                            setPortfolioData({
+                              ...portfolioData,
+                              gridRowSpan: e.target.value,
+                            })
+                          }
+                          className="w-full bg-[#051424] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition-colors"
+                        >
+                          <option value="">Otomatis (Bawaan)</option>
+                          <option value="md:row-span-1">
+                            Tinggi 1 Kotak (Standar)
+                          </option>
+                          <option value="md:row-span-2">
+                            Tinggi 2 Kotak (Lebih Tinggi)
+                          </option>
+                          <option value="md:row-span-3">
+                            Tinggi 3 Kotak (Sangat Tinggi)
+                          </option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-slate-400 mb-2">
+                          Rasio Gambar (Aspect Ratio)
+                        </label>
+                        <select
+                          value={portfolioData.aspectRatio || ""}
+                          onChange={(e) =>
+                            setPortfolioData({
+                              ...portfolioData,
+                              aspectRatio: e.target.value,
+                            })
+                          }
+                          className="w-full bg-[#051424] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition-colors"
+                        >
+                          <option value="">
+                            Mengikuti Pengaturan Orientasi
+                          </option>
+                          <option value="aspect-[4/3]">Standar (4:3)</option>
+                          <option value="aspect-[3/4]">Potret (3:4)</option>
+                          <option value="aspect-square">
+                            Kotak Sempurna (1:1)
+                          </option>
+                          <option value="aspect-video">
+                            Memanjang / Layar Lebar (16:9)
+                          </option>
+                          <option value="aspect-[2/3]">
+                            Potret Panjang (2:3)
+                          </option>
+                          <option value="aspect-[3/2]">
+                            Lanskap Lebar (3:2)
+                          </option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-slate-400 mb-2">
+                          Kelengkungan Sudut (Border Radius)
+                        </label>
+                        <select
+                          value={portfolioData.borderRadius || ""}
+                          onChange={(e) =>
+                            setPortfolioData({
+                              ...portfolioData,
+                              borderRadius: e.target.value,
+                            })
+                          }
+                          className="w-full bg-[#051424] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition-colors"
+                        >
+                          <option value="">Otomatis (Tampilan Bawaan)</option>
+                          <option value="rounded-none">
+                            Sudut Tajam (Kotak Kaku)
+                          </option>
+                          <option value="rounded-md">Sedikit Melengkung</option>
+                          <option value="rounded-xl">
+                            Melengkung Menengah
+                          </option>
+                          <option value="rounded-[2rem]">
+                            Melengkung Standar Tema
+                          </option>
+                          <option value="rounded-3xl">Melengkung Lebar</option>
+                          <option value="rounded-full">
+                            Membulat Penuh (Seperti Pil / Oval)
+                          </option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-slate-400 mb-2">
+                          Nomor Urutan Tampil (Order)
+                        </label>
+                        <input
+                          type="number"
+                          value={
+                            portfolioData.order === undefined
+                              ? ""
+                              : portfolioData.order
+                          }
+                          onChange={(e) =>
+                            setPortfolioData({
+                              ...portfolioData,
+                              order: e.target.value
+                                ? parseInt(e.target.value)
+                                : undefined,
+                            })
+                          }
+                          className="w-full bg-[#051424] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition-colors"
+                          placeholder="Contoh: 1, 2, 3..."
+                        />
+                        <p className="text-xs text-slate-500 mt-1">
+                          Isi 1, 2, 3.. untuk urutan kustom yang paling awal.
+                        </p>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-slate-400 mb-2">
+                          Lainnya (Custom CSS Classes)
+                        </label>
+                        <input
+                          type="text"
+                          value={portfolioData.className || ""}
+                          onChange={(e) =>
+                            setPortfolioData({
+                              ...portfolioData,
+                              className: e.target.value,
+                            })
+                          }
+                          className="w-full bg-[#051424] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition-colors"
+                          placeholder="Contoh: shadow-2xl rotate-2"
+                        />
+                        <p className="text-xs text-slate-500 mt-1">
+                          Tambahkan kelas spesifik TailwindCSS lainnya disini.
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <label className="block text-sm font-medium text-slate-400 mb-2">
-                        Tinggi Grid (Baris)
-                      </label>
-                      <select
-                        value={portfolioData.gridRowSpan || ""}
-                        onChange={(e) => setPortfolioData({ ...portfolioData, gridRowSpan: e.target.value })}
-                        className="w-full bg-[#051424] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition-colors"
-                      >
-                        <option value="">Otomatis (Bawaan)</option>
-                        <option value="md:row-span-1">Tinggi 1 Kotak (Standar)</option>
-                        <option value="md:row-span-2">Tinggi 2 Kotak (Lebih Tinggi)</option>
-                        <option value="md:row-span-3">Tinggi 3 Kotak (Sangat Tinggi)</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-slate-400 mb-2">
-                        Rasio Gambar (Aspect Ratio)
-                      </label>
-                      <select
-                        value={portfolioData.aspectRatio || ""}
-                        onChange={(e) => setPortfolioData({ ...portfolioData, aspectRatio: e.target.value })}
-                        className="w-full bg-[#051424] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition-colors"
-                      >
-                        <option value="">Mengikuti Pengaturan Orientasi</option>
-                        <option value="aspect-[4/3]">Standar (4:3)</option>
-                        <option value="aspect-[3/4]">Potret (3:4)</option>
-                        <option value="aspect-square">Kotak Sempurna (1:1)</option>
-                        <option value="aspect-video">Memanjang / Layar Lebar (16:9)</option>
-                        <option value="aspect-[2/3]">Potret Panjang (2:3)</option>
-                        <option value="aspect-[3/2]">Lanskap Lebar (3:2)</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-slate-400 mb-2">
-                        Kelengkungan Sudut (Border Radius)
-                      </label>
-                      <select
-                        value={portfolioData.borderRadius || ""}
-                        onChange={(e) => setPortfolioData({ ...portfolioData, borderRadius: e.target.value })}
-                        className="w-full bg-[#051424] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition-colors"
-                      >
-                        <option value="">Otomatis (Tampilan Bawaan)</option>
-                        <option value="rounded-none">Sudut Tajam (Kotak Kaku)</option>
-                        <option value="rounded-md">Sedikit Melengkung</option>
-                        <option value="rounded-xl">Melengkung Menengah</option>
-                        <option value="rounded-[2rem]">Melengkung Standar Tema</option>
-                        <option value="rounded-3xl">Melengkung Lebar</option>
-                        <option value="rounded-full">Membulat Penuh (Seperti Pil / Oval)</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-slate-400 mb-2">
-                        Nomor Urutan Tampil (Order)
-                      </label>
-                      <input
-                        type="number"
-                        value={portfolioData.order === undefined ? "" : portfolioData.order}
-                        onChange={(e) => setPortfolioData({ ...portfolioData, order: e.target.value ? parseInt(e.target.value) : undefined })}
-                        className="w-full bg-[#051424] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition-colors"
-                        placeholder="Contoh: 1, 2, 3..."
-                      />
-                      <p className="text-xs text-slate-500 mt-1">Isi 1, 2, 3.. untuk urutan kustom yang paling awal.</p>
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-slate-400 mb-2">
-                        Lainnya (Custom CSS Classes)
-                      </label>
-                      <input
-                        type="text"
-                        value={portfolioData.className || ""}
-                        onChange={(e) => setPortfolioData({ ...portfolioData, className: e.target.value })}
-                        className="w-full bg-[#051424] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition-colors"
-                        placeholder="Contoh: shadow-2xl rotate-2"
-                      />
-                      <p className="text-xs text-slate-500 mt-1">Tambahkan kelas spesifik TailwindCSS lainnya disini.</p>
-                    </div>
-                  </div>
                   </div>
 
                   <div className="mb-8">
                     <label className="block text-sm font-medium text-slate-400 mb-4">
-                      URL Gambar
+                      Gambar (URL atau Upload)
                     </label>
                     <div className="space-y-3">
                       {portfolioData.images.map((img, idx) => (
-                        <div key={idx} className="flex gap-3">
+                        <div key={idx} className="flex gap-3 items-center">
+                          <label className="cursor-pointer p-2.5 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 rounded-xl transition-colors shrink-0 tooltip-trigger">
+                            <Upload className="w-5 h-5" />
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={(e) =>
+                                handlePortfolioImageUpload(e, idx)
+                              }
+                            />
+                          </label>
                           <input
                             type="text"
                             value={img}
@@ -618,7 +804,7 @@ export default function Admin() {
                               }));
                             }}
                             className="flex-1 bg-[#051424] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition-colors"
-                            placeholder="https://..."
+                            placeholder="https://... atau klik ikon upload di samping"
                           />
                           <button
                             onClick={() => {
@@ -631,7 +817,7 @@ export default function Admin() {
                               }));
                             }}
                             disabled={portfolioData.images.length === 1}
-                            className="p-2.5 bg-red-500/10 text-red-400 hover:bg-red-500/20 rounded-xl transition-colors disabled:opacity-50"
+                            className="p-2.5 bg-red-500/10 text-red-400 hover:bg-red-500/20 rounded-xl transition-colors disabled:opacity-50 shrink-0"
                           >
                             <Trash2 className="w-5 h-5" />
                           </button>
@@ -869,20 +1055,31 @@ export default function Admin() {
                     </div>
                     <div className="md:col-span-2">
                       <label className="block text-sm font-medium text-slate-400 mb-2">
-                        URL Gambar Background
+                        Gambar Background (URL atau Upload)
                       </label>
-                      <input
-                        type="text"
-                        value={serviceData.image}
-                        onChange={(e) =>
-                          setServiceData({
-                            ...serviceData,
-                            image: e.target.value,
-                          })
-                        }
-                        className="w-full bg-[#051424] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition-colors"
-                        placeholder="https://..."
-                      />
+                      <div className="flex gap-3 items-center">
+                        <label className="cursor-pointer p-2.5 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 rounded-xl transition-colors shrink-0">
+                          <Upload className="w-5 h-5" />
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={handleServiceImageUpload}
+                          />
+                        </label>
+                        <input
+                          type="text"
+                          value={serviceData.image}
+                          onChange={(e) =>
+                            setServiceData({
+                              ...serviceData,
+                              image: e.target.value,
+                            })
+                          }
+                          className="w-full bg-[#051424] border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-emerald-500 transition-colors"
+                          placeholder="https://... atau klik ikon upload di samping"
+                        />
+                      </div>
                     </div>
                   </div>
 
@@ -901,7 +1098,11 @@ export default function Admin() {
                               type="text"
                               value={feature.title}
                               onChange={(e) =>
-                                handleUpdateFeature(idx, "title", e.target.value)
+                                handleUpdateFeature(
+                                  idx,
+                                  "title",
+                                  e.target.value,
+                                )
                               }
                               className="w-full bg-[#0f172a] border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"
                               placeholder="Judul Fitur"
